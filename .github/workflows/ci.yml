@@ -71,8 +71,15 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
         with:
           components: rustfmt, clippy
-      - name: Update laravel-rust
-        run: cargo update -p laravel-rust -p laravel-rust-queue
+      - name: Move to the newest laravel-rust release, even across a breaking version
+        run: |
+          for c in laravel-rust laravel-rust-queue; do
+            v=$(curl -sf -A "smtp-for-laravel-ci" "https://crates.io/api/v1/crates/$c" | jq -r .crate.max_stable_version)
+            echo "$c -> $v"
+            sed -i -E "s/(package = \"$c\", version = \")[^\"]+/\1=$v/" Cargo.toml
+          done
+          grep -E 'package = "laravel-rust' Cargo.toml
+          cargo update
       - name: Run Clippy
         run: cargo clippy --all-targets -- -D warnings
       - name: Run tests
