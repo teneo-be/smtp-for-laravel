@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.0
+
+- Requires Laravel Rust 0.4 (`laravel-rust` and `laravel-rust-queue` 0.4). Applications on Laravel Rust 0.3 stay on smtp-for-laravel 0.2.0.
+
 ## 0.2.0
 
 - Requires Laravel Rust 0.3 (`laravel-rust` and `laravel-rust-queue` 0.3). Applications on Laravel Rust 0.1 stay on smtp-for-laravel 0.1.0.
