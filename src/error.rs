@@ -172,7 +172,7 @@ impl StdError for SmtpError {
 /// reaches it through `laravel-rust-queue`. The tests prove that `delivery::refused` still
 /// recognises what this builds, so a release that changes it is seen at once.
 fn build(kind: SmtpErrorKind, code: Option<u16>, message: String, refuse: bool) -> SmtpError {
-    let refusal = refuse.then(|| Refused(message.clone()));
+    let refusal = refuse.then(|| Refused::new(message.clone()));
 
     SmtpError {
         kind,

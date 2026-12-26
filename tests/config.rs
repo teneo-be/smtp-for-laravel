@@ -457,7 +457,7 @@ fn a_mailer_converts_into_a_custom_mailer_config_for_the_smtp_driver() {
 fn the_refusal_the_crate_builds_is_the_one_laravel_looks_for() {
     // `laravel::queue::delivery` is not reachable through the `laravel-rust` facade, so this test
     // is what notices a release that changes `Refused` or `refused`.
-    let refused = delivery::Refused("550 no".into());
+    let refused = delivery::Refused::new("550 no");
     assert!(delivery::refused(&laravel::Error::new(500, refused)));
 
     let other = laravel::Error::msg("451 try later");
